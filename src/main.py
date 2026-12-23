@@ -1,35 +1,24 @@
-from ultralytics import YOLO
-from pathlib import Path
-import torch
 
-#check cuda availability
-print("Cuda Available:",torch.cuda.is_available())
+from detection.detector import ObjectDetector
 
-#load yolo model
-model= YOLO("yolo26n.pt")
 
-#image path
-image_path=Path("images/test_image.png")
+def main():
 
-#run prediction model 
-results= model.predict(
-        source=str(image_path),
-        conf=0.25,
-        device=0,
-        save=True,
-        project="outputs",
-        name="first_detection"
-        )
+    detector = ObjectDetector(
+        model_name="yolo26n.pt",
+        confidence=0.25,
+        device=0
+    )
 
-#Display detected object 
-for result in results:
-    for box in result.boxes:
-        class_id= int(box.cls[0])
-        confidence=float(box.conf[0])
-        
-        print(
-            f"Object: {model.names[class_id]} | "
-            f"Confidence: {confidence:.2f}"
-        )
-        
-print("Detection completed!")
+    images = detector.get_images("images")
+
+    print(f"Total images found: {len(images)}")
+
+    results = detector.detect_images(images)
+
+    print(f"\nDetection completed!")
+    print(f"Images processed: {len(results)}")
+
+
+if __name__ == "__main__":
+    main()
