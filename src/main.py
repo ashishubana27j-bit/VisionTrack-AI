@@ -19,7 +19,9 @@ def main():
     #print(f"\nDetection completed!")
    # print(f"Images processed: {len(results)}")
     
-    detector.detect_video("videos/test_video.mp4")
+   # detector.detect_video("videos/test_video.mp4")
+   
+    detector.track_video("videos/test_2.mp4")
 
 
 if __name__ == "__main__":
