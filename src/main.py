@@ -10,14 +10,16 @@ def main():
         device=0
     )
 
-    images = detector.get_images("images")
+ #   images = detector.get_images("images")
 
-    print(f"Total images found: {len(images)}")
+   # print(f"Total images found: {len(images)}")
 
-    results = detector.detect_images(images)
+   # results = detector.detect_images(images)SSS
 
-    print(f"\nDetection completed!")
-    print(f"Images processed: {len(results)}")
+    #print(f"\nDetection completed!")
+   # print(f"Images processed: {len(results)}")
+    
+    detector.detect_video("videos/test_video.mp4")
 
 
 if __name__ == "__main__":
